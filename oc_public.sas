@@ -108,7 +108,8 @@ proc surveyselect data=adeff_data out=outboot
 run;
 
 proc means data=outboot noprint;
-	class paramcd visit;
+	class replicate paramcd visit;
+	ways 3;
 	var aval;
 	OUTPUT OUT=stats_outboot
         MEAN= Mean_boot
